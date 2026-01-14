@@ -1,0 +1,95 @@
+<section class="py-12 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+            <div>
+                <span class="text-xs font-bold text-primary-600 uppercase tracking-widest mb-4 block">Contacto</span>
+                <h1 class="text-4xl lg:text-5xl font-bold tracking-tighter text-black mb-8 leading-tight">¿Tienes alguna
+                    duda? Estamos aquí para ayudarte</h1>
+                <p class="text-gray-500 text-lg mb-12 leading-relaxed">
+                    Nuestro equipo de atención al cliente está siempre disponible para resolver tus inquietudes y
+                    brindarte la mejor experiencia de compra.
+                </p>
+
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-black flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-black uppercase text-xs tracking-widest mb-1">Email</h4>
+                            <p class="text-gray-500">soporte@angulartienda.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-black flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-black uppercase text-xs tracking-widest mb-1">Ubicación</h4>
+                            <p class="text-gray-500">Avenida Principal, Centro Tecnológico, Ciudad Angular.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-3xl p-8 lg:p-12 border border-gray-100 animate-fade-in">
+                <div *ngIf="!submitted">
+                    <form (submit)="onSubmit($event)" class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-black uppercase tracking-widest mb-2">Nombre
+                                completo</label>
+                            <input type="text" required
+                                class="w-full px-6 py-4 rounded-2xl bg-white border border-gray-100 focus:outline-none focus:ring-2 focus:ring-black/5 flex-grow"
+                                placeholder="Escribe tu nombre...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-black uppercase tracking-widest mb-2">Email
+                                corporativo</label>
+                            <input type="email" required
+                                class="w-full px-6 py-4 rounded-2xl bg-white border border-gray-100 focus:outline-none focus:ring-2 focus:ring-black/5"
+                                placeholder="tu@email.com">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-bold text-black uppercase tracking-widest mb-2">Mensaje</label>
+                            <textarea required rows="5"
+                                class="w-full px-6 py-4 rounded-2xl bg-white border border-gray-100 focus:outline-none focus:ring-2 focus:ring-black/5 resize-none"
+                                placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="submit" [disabled]="isSubmitting"
+                            class="btn-primary w-full flex items-center justify-center gap-2">
+                            <span *ngIf="isSubmitting"
+                                class="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></span>
+                            {{ isSubmitting ? 'Enviando...' : 'Enviar mensaje' }}
+                        </button>
+                    </form>
+                </div>
+
+                <div *ngIf="submitted" class="text-center py-12 animate-fade-in">
+                    <div
+                        class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">¡Mensaje enviado!</h3>
+                    <p class="text-gray-500 mb-8">Gracias por contactarnos. Te responderemos a la brevedad posible.</p>
+                    <button (click)="submitted = false" class="btn-outline">Enviar otro mensaje</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

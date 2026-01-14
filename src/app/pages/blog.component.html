@@ -1,0 +1,58 @@
+<section class="py-12 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-16 text-center lg:text-left">
+            <span class="text-xs font-bold text-primary-600 uppercase tracking-widest mb-4 block">Nuestro Blog</span>
+            <h1 class="text-4xl lg:text-5xl font-bold tracking-tighter text-black mb-8 leading-tight">Inspiración y
+                Estilo</h1>
+            <p class="text-gray-500 text-lg max-w-2xl leading-relaxed">
+                Mantente al día con las últimas noticias, tendencias y guías exclusivas preparadas por nuestro equipo de
+                expertos.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 animate-fade-in">
+            <article *ngFor="let post of posts" class="group cursor-pointer">
+                <div class="relative aspect-[16/9] rounded-3xl overflow-hidden mb-6">
+                    <img [src]="post.image" [alt]="post.title"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute top-6 left-6">
+                        <span
+                            class="px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[10px] font-bold text-black uppercase tracking-widest">{{
+                            post.category }}</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">{{ post.date }}</span>
+                    <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">5 min lectura</span>
+                </div>
+                <h2
+                    class="text-2xl lg:text-3xl font-bold text-black tracking-tighter mb-4 group-hover:text-primary-600 transition-colors leading-tight">
+                    {{ post.title }}</h2>
+                <p class="text-gray-500 leading-relaxed mb-6">{{ post.excerpt }}</p>
+                <a href="#"
+                    class="inline-flex items-center gap-2 text-sm font-bold text-black border-b-2 border-black pb-1 hover:text-primary-600 hover:border-primary-600 transition-all">
+                    Leer más
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </article>
+        </div>
+
+        <!-- Newsletter Simple -->
+        <div class="mt-32 p-12 lg:p-24 bg-gray-50 rounded-[3rem] text-center">
+            <h3 class="text-3xl lg:text-4xl font-bold text-black mb-6 tracking-tighter">No te pierdas ninguna novedad
+            </h3>
+            <p class="text-gray-500 mb-10 max-w-xl mx-auto">Únete a más de 10,000 personas que reciben nuestro contenido
+                exclusivo semanalmente.</p>
+            <div class="flex flex-col sm:flex-row max-w-md mx-auto gap-4">
+                <input type="email" placeholder="Tu email..."
+                    class="flex-grow px-6 py-4 rounded-2xl bg-white border border-gray-100 focus:outline-none focus:ring-2 focus:ring-black/5">
+                <button class="btn-primary">Suscribirme</button>
+            </div>
+        </div>
+    </div>
+</section>

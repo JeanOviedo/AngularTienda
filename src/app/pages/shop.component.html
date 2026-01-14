@@ -1,0 +1,54 @@
+<section class="pt-12 pb-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-12">
+            <h1 class="text-4xl lg:text-5xl font-bold tracking-tighter text-black mb-4">
+                {{ selectedCategory === 'all' ? 'Nuestra Tienda' : (selectedCategory | titlecase) }}
+            </h1>
+            <p class="text-gray-500 max-w-2xl">
+                Explora nuestra colección completa de productos de alta calidad, seleccionados cuidadosamente para ti.
+            </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2 mb-12">
+            <button routerLink="/shop" class="px-6 py-2 rounded-full text-sm font-medium transition-all"
+                [ngClass]="selectedCategory === 'all' ? 'bg-black text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
+                Todos
+            </button>
+            <button *ngFor="let cat of categories$ | async" [routerLink]="['/categories', cat]"
+                class="px-6 py-2 rounded-full text-sm font-medium transition-all"
+                [ngClass]="selectedCategory === cat ? 'bg-black text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
+                {{ cat | titlecase }}
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div *ngFor="let i of [1,2,3,4,5,6,7,8]" class="animate-pulse">
+                <div class="aspect-square bg-gray-100 rounded-2xl mb-4"></div>
+                <div class="h-4 bg-gray-100 rounded w-3/4 mb-2"></div>
+                <div class="h-4 bg-gray-100 rounded w-1/2"></div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 animate-fade-in">
+            <app-product-card *ngFor="let product of products" [product]="product"></app-product-card>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && products.length === 0" class="py-24 text-center">
+            <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6 text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-black mb-2">No se encontraron productos</h2>
+            <p class="text-gray-500 mb-8">Intenta con otra categoría o regresa más tarde.</p>
+            <button routerLink="/shop" class="btn-primary">Ver todos los productos</button>
+        </div>
+    </div>
+</section>
